@@ -25,46 +25,46 @@ Select the Inactive Objects from the dropdown. Activate in the following order :
 Activate all domains
 Activate all data elements
 Activate all Database Tables / Structures except
-      ZEXCEL_S_FIELDCATALOG
+      /GLB/ZEXCEL_S_FIELDCATALOG
       ZEXCEL_S_WORKSHEET_COLUMNDIME
       ZEXCEL_S_WORKSHEET_ROWDIMENSIO
 Note you may get a warning on activation. Continue on.
 Activate all Table Types except
-      ZEXCEL_T_FIELDCATALOG Table binding field catalog
+      /GLB/ZEXCEL_T_FIELDCATALOG Table binding field catalog
       ZEXCEL_T_WORKSHEET_COLUMNDIME Collection of column dimensions
       ZEXCEL_T_WORKSHEET_ROWDIMENSIO Collection of row dimensions
 Activate all interfaces
 Activate all classes (see step 8 below for the errors you will encounter)
 Activate remaining Database Tables /  Structures (if any error occurs open the structure and double click on  the class object, SAP needs to refresh its buffer)
-      ZEXCEL_S_FIELDCATALOG
+      /GLB/ZEXCEL_S_FIELDCATALOG
       ZEXCEL_S_WORKSHEET_COLUMNDIME
       ZEXCEL_S_WORKSHEET_ROWDIMENSIO
 Activate remaining Table Types (if any error  occurs open the structure and double click on the class object, SAP  needs to refresh its buffer)
-      ZEXCEL_T_FIELDCATALOG
+      /GLB/ZEXCEL_T_FIELDCATALOG
       ZEXCEL_T_WORKSHEET_COLUMNDIME
       ZEXCEL_T_WORKSHEET_ROWDIMENSIO
  
-8. You will find during activation on a 620 system that ZCL_EXCEL_HYPERLINKS class is a particular problem. It is easiest to just deactivate and exclude this (remove any reference to it from any other class with the abap2xlsx group). Note that with these changes made, any hyperlink functionality in your programs will not actually make use of the hyperlink functionality.
+8. You will find during activation on a 620 system that /GLB/ZCL_EXCEL_HYPERLINKS class is a particular problem. It is easiest to just deactivate and exclude this (remove any reference to it from any other class with the abap2xlsx group). Note that with these changes made, any hyperlink functionality in your programs will not actually make use of the hyperlink functionality.
  
 Hyperlinks Cleanup :
  
 The main issue is hyperlinks->get_iterator is unknown. Quick fix is to ignore any hyperlink functionality.
 
-Class : ZCL_EXCEL_WORKSHEET
+Class : /GLB/ZCL_EXCEL_WORKSHEET
 
 Method : GET_HYPERLINKS_ITERATOR
 
 Comment out  : **eo_iterator = hyperlinks->get_iterator( ).**
 
 
-Class : ZCL_EXCEL_WORKSHEET
+Class : /GLB/ZCL_EXCEL_WORKSHEET
 
 Method : GET_HYPERLINKS_SIZE
 
 Comment out  : **ep_size = hyperlinks->size( ).**
  
  
-Class : ZCL_EXCEL_WRITER_2007
+Class : /GLB/ZCL_EXCEL_WRITER_2007
 
 Method : CREATE_XL_SHEET_RELS
 
@@ -95,7 +95,7 @@ Comment out  :
  
 And to help with any transport issues later on :
  
-Class : ZCL_EXCEL_HYPERLINKS
+Class : /GLB/ZCL_EXCEL_HYPERLINKS
 
 Method : ADD
 
@@ -103,25 +103,25 @@ Comment out : **data_validations->add( ip_data_validation ).**
  
 8a (Alternative to allow Hyperlinks - Tested with ABAP2XLSX version 6) - This is unconfirmed but it seems to be working for us.
  
-Class : ZCL_EXCEL_WORKSHEET
+Class : /GLB/ZCL_EXCEL_WORKSHEET
 
 Method : GET_HYPERLINKS_ITERATOR
 
 Change to : **eo_iterator = hyperlinks->zif_object_collection~get_iterator( ).**
 
 
-Class : ZCL_EXCEL_WORKSHEET
+Class : /GLB/ZCL_EXCEL_WORKSHEET
 
 Method : GET_HYPERLINKS_SIZE
 
 Change to: **ep_size = hyperlinks->zif_object_collection~size( ).**
          
-The Class ZCL_EXCEL_WRITER_2007 Method CREATE_XL_SHEET_RELS code can remain uncommented. 
+The Class /GLB/ZCL_EXCEL_WRITER_2007 Method CREATE_XL_SHEET_RELS code can remain uncommented. 
               
  
 9. 620 is picky about parameter names being omitted if there is more than one possible parameter. Minor changes to the code are required in the following area :
  
-Class : ZCL_EXCEL_WORKSHEET
+Class : /GLB/ZCL_EXCEL_WORKSHEET
 
 Method : CALCULATE_COLUMN_WIDTHS
 
@@ -131,7 +131,7 @@ Replace with : **call method column_dimension->set_width exporting ip_width = <a
  
 10. 620 doesn't support CONCATENATE...RESPECTING BLANKS or REPLACE...REGEX... so this needs to be changed to a more traditional CONCATENATE.
  
-Class : ZCL_EXCEL_WRITER_2007
+Class : /GLB/ZCL_EXCEL_WRITER_2007
 
 Method :  CREATE_DOCPROPS_CORE
 

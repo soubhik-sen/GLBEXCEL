@@ -1,0 +1,12 @@
+INTERFACE /GLB/ZIF_EXCEL_WRITER
+  PUBLIC .
+
+
+  METHODS write_file
+    IMPORTING
+      !io_excel      TYPE REF TO /GLB/ZCL_EXCEL
+    RETURNING
+      VALUE(ep_file) TYPE xstring
+    RAISING
+      /GLB/ZCX_EXCEL.
+ENDINTERFACE.

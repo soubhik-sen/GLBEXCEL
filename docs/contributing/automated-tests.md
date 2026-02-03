@@ -6,7 +6,7 @@ In the [contribution process](https://github.com/abap2xlsx/abap2xlsx/blob/main/C
 The procedure was written for ABAP 7.52, it can vary in the other ABAP versions.
 
 # ABAP Unit tests
-[ABAP Unit](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abenabap_unit.htm) is the SAP technology for Unit Tests in the ABAP language. These tests are provided with abap2xlsx under ABAP local test classes stored in the productive `ZCL_EXCEL*` classes.
+[ABAP Unit](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abenabap_unit.htm) is the SAP technology for Unit Tests in the ABAP language. These tests are provided with abap2xlsx under ABAP local test classes stored in the productive `/GLB/ZCL_EXCEL*` classes.
 
 You may run these tests in two ways:
 - In Eclipse ADT, select the main abap2xlsx package (you have chosen its name when installing abap2xlsx) in the Project Explorer view, run the tests by pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd> or via the context menu Run As > ABAP Unit Test, you'll see the results in the ABAP Unit view:\

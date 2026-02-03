@@ -2,7 +2,7 @@
 
 Starting from version 7.0.1 we introduced the version tracking.
 To verify the version that you have installed in your system just generate a demo report and verify the properties of the generated XLSX file. In field description you should find the current version.
-You can also check the attribute VERSION in the class ZCL_EXCEL.
+You can also check the attribute VERSION in the class /GLB/ZCL_EXCEL.
 
 * After import error "Interface method are not implemented" is thrown
 
